@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Interactive portfolio prototype for the LineUP virtual queue concept.">
+    <title>LineUP — Virtual Queue Prototype</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="showcase">
+      <section class="project-copy">
+        <div class="copy-brand"><span class="logo-mark" aria-hidden="true">L</span><span>LineUP</span></div>
+        <p class="eyebrow">PORTFOLIO UI REVISION</p>
+        <h1>Your place in line,<br><span>without the wait.</span></h1>
+        <p class="summary">
+          A clearer, calmer interface for discovering nearby queues, comparing
+          wait times, and tracking your place from anywhere.
+        </p>
+        <ul class="feature-list">
+          <li><span>01</span> Compare queues at a glance</li>
+          <li><span>02</span> Join with a clear confirmation step</li>
+          <li><span>03</span> Track position and estimated time</li>
+        </ul>
+      </section>
+
+      <section class="phone-shell" aria-label="LineUP interactive mobile prototype shown in an iPhone 17-style frame">
+        <span class="hardware-button action-button" aria-hidden="true"></span>
+        <span class="hardware-button volume-up" aria-hidden="true"></span>
+        <span class="hardware-button volume-down" aria-hidden="true"></span>
+        <span class="hardware-button camera-control" aria-hidden="true"></span>
+
+        <div class="phone">
+        <div class="dynamic-island" aria-hidden="true"><span></span></div>
+        <div class="ios-status" aria-hidden="true">
+          <span class="status-time">9:41</span>
+          <span class="status-icons">
+            <svg class="status-signal" viewBox="0 0 18 12" fill="currentColor"><rect x="1" y="8" width="2.5" height="3" rx="1"></rect><rect x="5.5" y="6" width="2.5" height="5" rx="1"></rect><rect x="10" y="3.5" width="2.5" height="7.5" rx="1"></rect><rect x="14.5" y="1" width="2.5" height="10" rx="1"></rect></svg>
+            <svg class="status-wifi" viewBox="0 0 18 13" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M2 4.5a10.5 10.5 0 0 1 14 0"></path><path d="M5 7.5a6 6 0 0 1 8 0"></path><path d="M8 10.3a1.7 1.7 0 0 1 2 0"></path></svg>
+            <svg class="status-battery" viewBox="0 0 25 12" fill="none"><rect x="1" y="1" width="20" height="10" rx="3" stroke="currentColor"></rect><rect x="3" y="3" width="15" height="6" rx="1.5" fill="currentColor"></rect><path d="M23 4v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+          </span>
+        </div>
+
+        <div class="phone-topbar">
+          <a class="mobile-brand" href="#">Line<span>UP</span></a>
+          <button class="round-button" type="button" aria-label="Notifications">
+            <svg class="bell-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M7 10a5 5 0 0 1 10 0v3.5l1.6 2.5H5.4L7 13.5V10Z"></path><path d="M10 19h4"></path></svg>
+            <span class="notice-dot"></span>
+          </button>
+        </div>
+
+        <div class="screen-content">
+          <section id="queues-screen" class="screen active" aria-labelledby="queues-title">
+            <div class="welcome-row">
+              <div><h2 id="queues-title">Find a queue</h2></div>
+              <span class="demo-avatar" aria-hidden="true">AA</span>
+            </div>
+
+            <label class="search-box" for="queue-search">
+              <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                <circle cx="11" cy="11" r="6.5"></circle>
+                <path d="m16 16 4 4"></path>
+              </svg>
+              <input id="queue-search" type="search" placeholder="Search queues" aria-label="Search queues" autocomplete="off">
+            </label>
+
+            <div class="sort-row" role="group" aria-label="Sort queues">
+              <button class="sort-chip active" type="button" data-sort="near">Near you</button>
+              <button class="sort-chip" type="button" data-sort="wait">Shortest wait</button>
+            </div>
+
+            <div class="section-heading"><h3>Available now</h3><span id="queue-count">6 queues</span></div>
+            <div id="queue-list" class="queue-list"></div>
+          </section>
+
+          <section id="my-queues-screen" class="screen" aria-labelledby="my-queues-title">
+            <div class="welcome-row">
+              <div><p>Live updates</p><h2 id="my-queues-title">My queues</h2></div>
+              <span class="pulse-label"><span></span> Simulated</span>
+            </div>
+            <div id="active-queue" class="active-queue-empty">
+              <span class="empty-icon" aria-hidden="true">✓</span>
+              <h3>No active queues</h3>
+              <p>Join a queue to see your position and estimated wait here.</p>
+              <button type="button" class="browse-button">Browse queues</button>
+            </div>
+          </section>
+
+          <section id="profile-screen" class="screen" aria-labelledby="profile-title">
+            <div class="welcome-row"><div><p>Prototype settings</p><h2 id="profile-title">Profile</h2></div></div>
+            <div class="profile-card">
+              <span class="large-avatar" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="8" r="3.5"></circle>
+                  <path d="M5.5 20c.7-4 3-6 6.5-6s5.8 2 6.5 6"></path>
+                </svg>
+              </span>
+              <h3>Demo user</h3>
+              <p>No personal contact information is included.</p>
+            </div>
+            <div class="setting-list">
+              <button type="button"><span>Notification preferences</span><span>›</span></button>
+              <button type="button"><span>Accessibility settings</span><span>›</span></button>
+              <button type="button"><span>About this prototype</span><span>›</span></button>
+            </div>
+          </section>
+        </div>
+
+        <nav class="bottom-nav" aria-label="App navigation">
+          <button class="tab active" type="button" data-screen="queues-screen">
+            <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="5.5"></circle><path d="m15.5 15.5 3.5 3.5"></path></svg>
+            <small>Queues</small>
+          </button>
+          <button class="tab" type="button" data-screen="my-queues-screen">
+            <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M8 7h11M8 12h11M8 17h11"></path><circle cx="4.5" cy="7" r=".8" fill="currentColor" stroke="none"></circle><circle cx="4.5" cy="12" r=".8" fill="currentColor" stroke="none"></circle><circle cx="4.5" cy="17" r=".8" fill="currentColor" stroke="none"></circle></svg>
+            <small>My queues</small><span id="active-badge" class="active-badge" hidden>1</span>
+          </button>
+          <button class="tab" type="button" data-screen="profile-screen">
+            <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.2"></circle><path d="M5.5 20c.8-4 3-6 6.5-6s5.7 2 6.5 6"></path></svg>
+            <small>Profile</small>
+          </button>
+        </nav>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="queue-dialog">
+      <div class="dialog-handle" aria-hidden="true"></div>
+      <form method="dialog">
+        <button class="dialog-close" value="cancel" aria-label="Close queue details">×</button>
+        <div class="dialog-icon" id="dialog-icon" aria-hidden="true">Rx</div>
+        <p class="dialog-location" id="dialog-location">Nearby</p>
+        <h2 id="dialog-name">Queue</h2>
+        <div class="dialog-stats">
+          <div><span>People ahead</span><strong id="dialog-people">0</strong></div>
+          <div><span>Estimated wait</span><strong id="dialog-wait">0 min</strong></div>
+        </div>
+        <p class="dialog-disclaimer">This is a simulated join action using sample data.</p>
+        <button id="confirm-join" class="join-confirm" type="button">Join this queue</button>
+      </form>
+    </dialog>
+  </body>
+</html>
