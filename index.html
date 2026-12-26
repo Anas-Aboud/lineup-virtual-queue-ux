@@ -44,7 +44,7 @@
 
         <div class="phone-topbar">
           <a class="mobile-brand" href="#">Line<span>UP</span></a>
-          <button class="round-button" type="button" aria-label="Notifications">
+          <button class="round-button" type="button" aria-label="Notifications unavailable in demo" disabled>
             <svg class="bell-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M7 10a5 5 0 0 1 10 0v3.5l1.6 2.5H5.4L7 13.5V10Z"></path><path d="M10 19h4"></path></svg>
             <span class="notice-dot"></span>
           </button>
@@ -76,7 +76,7 @@
 
           <section id="my-queues-screen" class="screen" aria-labelledby="my-queues-title">
             <div class="welcome-row">
-              <div><p>Live updates</p><h2 id="my-queues-title">My queues</h2></div>
+              <div><p>Sample position</p><h2 id="my-queues-title">My queues</h2></div>
               <span class="pulse-label"><span></span> Simulated</span>
             </div>
             <div id="active-queue" class="active-queue-empty">
@@ -100,9 +100,8 @@
               <p>No personal contact information is included.</p>
             </div>
             <div class="setting-list">
-              <button type="button"><span>Notification preferences</span><span>›</span></button>
-              <button type="button"><span>Accessibility settings</span><span>›</span></button>
-              <button type="button"><span>About this prototype</span><span>›</span></button>
+              <button type="button" disabled><span>Notification preferences</span><span>Preview</span></button>
+              <button type="button" disabled><span>Accessibility settings</span><span>Preview</span></button>
             </div>
           </section>
         </div>
@@ -125,7 +124,7 @@
       </section>
     </main>
 
-    <dialog id="queue-dialog">
+    <dialog id="queue-dialog" aria-labelledby="dialog-name">
       <div class="dialog-handle" aria-hidden="true"></div>
       <form method="dialog">
         <button class="dialog-close" value="cancel" aria-label="Close queue details">×</button>

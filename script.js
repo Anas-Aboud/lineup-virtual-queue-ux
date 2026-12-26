@@ -52,6 +52,9 @@ function renderQueues() {
 
 function openQueue(queue) {
   selectedQueue = queue;
+  const join = document.getElementById("confirm-join");
+  join.disabled = Boolean(joinedQueue);
+  join.textContent = joinedQueue === queue ? "Already joined" : joinedQueue ? "Leave your current queue first" : "Join this queue";
   document.getElementById("dialog-name").textContent = queue.name;
   document.getElementById("dialog-location").textContent = `${queue.location} · ${queue.distance.toFixed(1)} km away`;
   document.getElementById("dialog-people").textContent = queue.people;
@@ -81,6 +84,10 @@ document.querySelectorAll(".tab").forEach((button) => {
 });
 
 document.querySelector(".browse-button").addEventListener("click", () => showScreen("queues-screen"));
+document.querySelector(".mobile-brand").addEventListener("click", (event) => {
+  event.preventDefault();
+  showScreen("queues-screen");
+});
 searchInput.addEventListener("input", renderQueues);
 
 document.getElementById("confirm-join").addEventListener("click", () => {

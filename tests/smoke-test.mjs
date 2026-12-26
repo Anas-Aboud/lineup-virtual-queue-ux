@@ -17,7 +17,7 @@ const server = createServer((request, response) => {
 });
 
 await new Promise((resolve) => server.listen(port, "127.0.0.1", resolve));
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH });
 
 try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
@@ -25,11 +25,20 @@ try {
   assert.equal(await page.locator(".queue-card").count(), 6);
 
   await page.getByRole("button", { name: "Shortest wait" }).click();
+  assert.equal(await page.locator(".queue-card h4").first().textContent(), "Library");
   await page.getByLabel("Search queues").fill("Pharmacy");
   assert.equal(await page.locator(".queue-card").count(), 1);
 
   await page.getByRole("button", { name: "View Pharmacy queue" }).click();
   await page.getByRole("button", { name: "Join this queue" }).click();
+  await page.getByRole("heading", { name: "Pharmacy" }).waitFor();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator(".mobile-brand").click();
+  await page.getByLabel("Search queues").fill("Library");
+  await page.getByRole("button", { name: "View Library queue" }).click();
+  assert.ok(await page.getByRole("button", { name: "Leave your current queue first" }).isDisabled());
+  await page.getByRole("button", { name: "Close queue details" }).click();
+  await page.locator('[data-screen="my-queues-screen"]').click();
   await page.getByRole("heading", { name: "Pharmacy" }).waitFor();
   await page.getByRole("button", { name: "Leave queue" }).click();
   await page.getByRole("heading", { name: "Queue left" }).waitFor();

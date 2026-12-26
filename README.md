@@ -1,98 +1,43 @@
-# LineUP Virtual Queue UX Case Study
+# LineUP · Virtual queue UX
 
-LineUP is an academic HCI prototype that explores how users could browse, join, monitor, and leave queues without remaining in a physical line.
+A visitor wants to compare wait times, join a queue and check their place without standing in line. LineUP explores that interaction through a university human–computer interaction project and a later browser prototype.
 
-![LineUP portfolio UI revision](docs/ui-preview.png)
+## My role on the team
 
-<img src="docs/mobile-preview.png" alt="LineUP mobile layout" width="320">
+I wrote the problem analysis and contributed one user need, insight and task to the research synthesis. I co-designed the three low-fidelity flows for viewing, joining and leaving queues. I also contributed to the high-fidelity section covering seven interfaces and the written walkthrough.
 
-## Project status
+## Try the prototype
 
-**Original submission: UI/UX prototype.** The reviewed report includes problem analysis, low-fidelity flows, and high-fidelity screens rather than an implemented mobile application.
+Open [index.html](index.html) locally. Sort by **Shortest wait**, search for **Pharmacy**, inspect the number of people ahead and join. Open **My queues** to review your position or leave.
 
-**Portfolio revision: static interactive frontend.** A responsive HTML, CSS, and JavaScript prototype was added during portfolio preparation. It uses sample queue data and simulated state. It does not provide a backend, real-time updates, notifications, authentication, or persistence.
+![LineUP queue discovery on a desktop with a phone preview](docs/ui-preview.png)
 
-## My contribution
+[Mobile layout](docs/mobile-preview.png) · [Active queue](docs/my-queues-light.png) · [Demo profile](docs/profile-screen.png)
 
-This was a team project. Based on the report's task table and the contribution details supplied for this portfolio, I:
+The HTML, CSS and JavaScript version simulates one active queue at a time. Joining another requires leaving the first. Positions and wait times are fixed examples. Refreshing clears the session. Notifications, account settings and live queue updates are outside the prototype.
 
-- Authored the main-problems analysis.
-- Contributed one entry to the needs, insights, and tasks analysis.
-- Co-created the three low-fidelity task flows for viewing, joining, and leaving a queue.
-- Contributed to the high-fidelity section documented in sections 4.1-4.8: seven unique interfaces plus the written program explanation. Section 4.1 contains two images of one interface.
+## Original coursework
 
-## User flow represented
+The early sketches focus on the decision to [view queues](docs/low-fidelity/view-queues.png) or [leave a queue](docs/low-fidelity/leave-queue.png). The later designs show the join confirmation and how a user checks progress before exiting.
 
-1. Browse available queues.
-2. Review queue details and estimated waiting time.
-3. Join a selected queue.
-4. View active queues.
-5. Monitor position and waiting time.
-6. Leave a queue and receive confirmation.
+| Compare | Review | Join |
+| --- | --- | --- |
+| ![Available queues](docs/high-fidelity/available-queues.png) | ![Queue details](docs/high-fidelity/queue-details.png) | ![Join confirmation](docs/high-fidelity/join-confirmation.png) |
 
-## Portfolio prototype features
+[Active queues](docs/high-fidelity/active-queues.png) · [Position and wait](docs/high-fidelity/queue-progress.png) · [Exit confirmation](docs/high-fidelity/exit-confirmation.png)
 
-- Search and sort sample queues.
-- Review queue distance, people ahead, and estimated wait.
-- Open an accessible queue-details dialog.
-- Simulate joining, monitoring, and leaving a queue.
-- Responsive desktop showcase with an iPhone 17-inspired frame based on Apple's published dimensions, plus a full-screen mobile layout.
+Six of the seven original interfaces are shown here. The original profile screen is omitted for privacy. The browser prototype uses a fictional profile.
 
-### Prototype states
+## Run the browser tests
 
-| Light active-queue screen | Profile screen |
-| --- | --- |
-| ![LineUP light active-queue screen](docs/my-queues-light.png) | ![LineUP profile screen](docs/profile-screen.png) |
+With Node.js and npm installed, run these commands from the repository folder.
 
-## Run locally
-
-Start a local server from the repository folder:
-
-```bash
-python3 -m http.server 8000
-```
-
-Then open <http://localhost:8000>.
-
-## Tests
-
-The repository includes a browser smoke test for searching, viewing queue details, joining a sample queue, viewing **My Queues**, and leaving the queue:
-
-```bash
+```sh
 npm install
 npx playwright install chromium
 npm test
 ```
 
-The prepared version was also checked manually at desktop and mobile sizes on September 8, 2026.
+To use an existing Chromium installation, set `CHROMIUM_PATH` to its executable path and skip the browser download.
 
-## Low-fidelity flows
-
-| View queues | Join a queue | Leave a queue |
-| --- | --- | --- |
-| ![Low-fidelity queue list](docs/low-fidelity/view-queues.png) | ![Low-fidelity join flow](docs/low-fidelity/join-queue.png) | ![Low-fidelity leave flow](docs/low-fidelity/leave-queue.png) |
-
-## High-fidelity screens
-
-The public screenshots show the non-personal workflow screens. The profile screen from the course report is intentionally excluded because it contains a phone number and email address.
-
-- Available queues
-- Queue details
-- Join confirmation
-- Active queues
-- Queue progress
-- Exit confirmation
-
-## How to use this repository
-
-Open the interactive portfolio revision, then review `docs/low-fidelity/` and `docs/high-fidelity/` to compare it with the original task flows and visual designs.
-
-## Validation
-
-The original screenshots were extracted from the submitted HCI report and checked for visible personal information. The added portfolio frontend is tested separately as a static prototype; it does not represent usability validation or a production queue system.
-
-## Known limitations
-
-- Search, joining, position, and waiting-time behavior use sample data and local simulated state.
-- Notifications, authentication, accessibility settings, real-time updates, and persistence are not implemented.
-- The public artifact set omits the personal profile screen.
+[The Playwright suite](tests/smoke-test.mjs) checks sorting, search, joining, preserving an existing queue on mobile and leaving. These checks cover interface behavior. Usability and actual waiting times would require a separate study.
