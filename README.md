@@ -1,5 +1,7 @@
 # LineUP · Virtual queue UX
 
+[Try the queue demo](https://anas-al-munyah-demos.anas-aboud.chatgpt.site/lineup/) · [Browser tests](https://github.com/Anas-Aboud/lineup-virtual-queue-ux/actions/workflows/tests.yml)
+
 A visitor wants to compare wait times, join a queue and check their place without standing in line. LineUP explores that interaction through a university human–computer interaction project and a later browser prototype.
 
 ## My role on the team
@@ -8,7 +10,7 @@ I wrote the problem analysis and contributed one user need, insight and task to 
 
 ## Try the prototype
 
-Open [index.html](index.html) locally. Sort by **Shortest wait**, search for **Pharmacy**, inspect the number of people ahead and join. Open **My queues** to review your position or leave.
+Open the demo or [index.html](index.html) locally. Sort by **Shortest wait**, search for **Pharmacy**, inspect the number of people ahead and join. Open **My queues** to review your position or leave.
 
 ![LineUP queue discovery on a desktop with a phone preview](docs/ui-preview.png)
 
